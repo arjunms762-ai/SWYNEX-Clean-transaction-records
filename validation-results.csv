@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,ORD-0073 (2026-01-10 Office 4 x 250) kept in clean file with ISO date,Found in clean_transactions.csv with date 2026-01-10 and 4 x 250,PASS,clean_transactions.csv row for ORD-0073
+T02,Missing or empty input,8 rows with blank unit_price are quarantined and none appear in clean file; no price guessed,8 rows (e.g. ORD-0002) are in quarantine.csv with reason missing_unit_price; 0 of them in clean file,PASS,quarantine.csv and quality_log.csv
+T03,Constraint violation,10 rows with invalid-date are quarantined and none appear in clean file,10 rows (e.g. ORD-0001) are in quarantine.csv with reason invalid_date; 0 of them in clean file,PASS,quarantine.csv and quality_log.csv
+T04,Duplicate order IDs,25 exact duplicate rows removed; each order_id appears once in clean file,Clean file has 483 rows and 483 unique order IDs; ORD-0003 appears twice in raw and once in clean,PASS,quality_log.csv: 525 = 483 + 25 + 17

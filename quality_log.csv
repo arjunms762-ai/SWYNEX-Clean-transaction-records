@@ -1,0 +1,10 @@
+Check,rows,Action
+input rows,525,raw file retail-sales-raw.csv
+Exact duplicates removed,25,first copy kept
+Invalid dates quarantined,10,value was invalid-date
+Missing unit_price quarantined,8,blank price; no value guessed
+Rows with both problems,1,ORD-0086 counted once in the total
+Total quarantined,17,10 + 8 - 1
+Category labels cleaned,8,trailing spaces and lowercase fixed
+Clean rows,483,in clean_transactions.csv
+Reconciliation,525 = 483 + 25 + 17,matches
